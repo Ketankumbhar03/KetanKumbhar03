@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Favourite Moments 📸</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Poppins", sans-serif;
+        background:
+          radial-gradient(ellipse at 50% 40%, #842342 0%, transparent 65%),
+          #4c1025;
+        color: #fff9f5;
+      }
+
+      .page {
+        min-height: 100vh;
+        padding: 35px 18px 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      .heading {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(32px, 6vw, 58px);
+        line-height: 1.2;
+        margin-bottom: 22px;
+      }
+
+      .heading span {
+        color: #ffd28c;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        width: min(300px, 80%);
+        margin: 5px auto 18px;
+        color: #ffd1dc;
+        font-size: 23px;
+      }
+
+      .divider::before,
+      .divider::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(90deg, transparent, #d8a16b);
+      }
+
+      .subtitle {
+        font-size: 13px;
+        letter-spacing: 2px;
+        color: #f1d9e1;
+        margin-bottom: 25px;
+      }
+
+      /* Gallery stage */
+
+      .gallery {
+        position: relative;
+        width: min(100%, 600px);
+        height: 490px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        perspective: 1000px;
+      }
+
+      .photo-card {
+        position: absolute;
+        width: min(350px, 74vw);
+        height: 450px;
+        padding: 11px 11px 0;
+        border-radius: 15px;
+        background: #fffaf4;
+        box-shadow: 0 22px 55px #1e0716a6;
+        color: #a72851;
+        transition:
+          transform 0.45s ease,
+          opacity 0.45s ease;
+        cursor: pointer;
+        z-index: 2;
+      }
+
+      .photo-card img {
+        display: block;
+        width: 100%;
+        height: 375px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 9px;
+        background: #f1d7df;
+      }
+
+      .caption {
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        font-family: "Dancing Script", cursive;
+        font-size: 27px;
+      }
+
+      .caption span {
+        font-family: sans-serif;
+        font-size: 24px;
+      }
+
+      .side-card {
+        position: absolute;
+        width: min(310px, 67vw);
+        height: 380px;
+        padding: 9px 9px 0;
+        background: #fffaf4;
+        border-radius: 12px;
+        box-shadow: 0 15px 35px #1b0714a6;
+        opacity: 0.45;
+        filter: blur(2px);
+        z-index: 1;
+        overflow: hidden;
+        transition:
+          transform 0.45s ease,
+          opacity 0.45s ease;
+      }
+
+      .side-card img {
+        width: 100%;
+        height: 315px;
+        object-fit: cover;
+        border-radius: 7px;
+      }
+
+      .side-left {
+        transform: translateX(-80%) rotate(-7deg) scale(0.86);
+      }
+
+      .side-right {
+        transform: translateX(80%) rotate(7deg) scale(0.86);
+      }
+
+      /* Gallery controls */
+
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 15px;
+      }
+
+      .controls button,
+      .nav-button {
+        border: 1px solid #ffffff55;
+        border-radius: 50px;
+        padding: 12px 19px;
+        color: white;
+        background: #ffffff12;
+        font-family: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+
+      .controls button:hover,
+      .nav-button:hover {
+        background: #ffffff27;
+        transform: translateY(-2px);
+      }
+
+      .dots {
+        display: flex;
+        justify-content: center;
+        gap: 7px;
+        margin-top: 18px;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border: none;
+        border-radius: 50%;
+        background: #ffffff60;
+        cursor: pointer;
+      }
+
+      .dot.active {
+        width: 22px;
+        border-radius: 10px;
+        background: #ffd28c;
+      }
+
+      .memory-count {
+        margin-top: 12px;
+        font-size: 11px;
+        letter-spacing: 2px;
+        color: #e6bdcc;
+      }
+
+      .navigation {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-button.primary {
+        background: #fff4e8;
+        color: #681b38;
+        border-color: #fff4e8;
+        font-weight: 600;
+      }
+
+      .footer {
+        margin-top: 24px;
+        color: #d7aebe;
+        font-size: 10px;
+        letter-spacing: 3px;
+      }
+
+      /* Enlarged image */
+
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: #170610ef;
+        z-index: 10;
+      }
+
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox img {
+        max-width: 95vw;
+        max-height: 85vh;
+        object-fit: contain;
+        border: 7px solid #fffaf4;
+        border-radius: 12px;
+      }
+
+      .close {
+        position: absolute;
+        top: 20px;
+        right: 22px;
+        font-size: 30px;
+        color: white;
+        background: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      @media (max-width: 480px) {
+        .page {
+          padding-top: 32px;
+        }
+
+        .gallery {
+          height: 420px;
+        }
+
+        .photo-card {
+          height: 390px;
+        }
+
+        .photo-card img {
+          height: 315px;
+        }
+
+        .side-card {
+          height: 330px;
+        }
+
+        .side-card img {
+          height: 270px;
+        }
+
+        .side-left {
+          transform: translateX(-65%) rotate(-7deg) scale(0.82);
+        }
+
+        .side-right {
+          transform: translateX(65%) rotate(7deg) scale(0.82);
+        }
+
+        .caption {
+          font-size: 24px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <h1 class="heading">A Little <span>Gallery of You</span> ♡</h1>
+
+      <div class="divider">♥</div>
+
+      <p class="subtitle">SWIPE THROUGH OUR MEMORIES</p>
+
+      <section class="gallery" aria-label="Photo memories">
+        <div class="side-card side-left">
+          <img id="leftImage" src="photo2.jpg" alt="" />
+        </div>
+
+        <div class="side-card side-right">
+          <img id="rightImage" src="photo3.jpg" alt="" />
+        </div>
+
+        <article
+          class="photo-card"
+          id="mainCard"
+          role="button"
+          tabindex="0"
+          aria-label="Open photo larger"
+        >
+          <img id="mainImage" src="photo1.jpg" alt="A favourite memory" />
+          <div class="caption">
+            <span id="caption">Happy Birthday!</span>
+          </div>
+        </article>
+      </section>
+
+      <div class="controls">
+        <button id="previousButton">← Previous</button>
+        <button id="nextButton">Next Memory →</button>
+      </div>
+
+      <div class="dots" id="dots" aria-label="Choose a memory"></div>
+
+      <p class="memory-count" id="counter">MEMORY 01 / 05</p>
+
+      <div class="navigation">
+        <button
+          class="nav-button"
+          onclick="window.location.href = 'page2.html'"
+        >
+          ← Back
+        </button>
+
+        <button
+          class="nav-button primary"
+          onclick="window.location.href = 'page4.html'"
+        >
+          A Note for You 💌 →
+        </button>
+      </div>
+
+      <p class="footer">EVERY PICTURE HOLDS A LITTLE STORY</p>
+    </main>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enlarged photo"
+    >
+      <button class="close" id="closeLightbox" aria-label="Close image">
+        ×
+      </button>
+      <img id="largeImage" src="photo1.jpg" alt="Enlarged memory" />
+    </div>
+
+    <script>
+      /*
+      Put your photos in the same folder as this HTML file.
+      Change filenames and captions to your own memories.
+    */
+
+      const memories = [
+        { src: "photo1.jpg", caption: "Happy Birthday! 🎂" },
+        { src: "photo2.jpg", caption: "Beautiful Memories 💗" },
+        { src: "photo3.jpg", caption: "My Favourite Person 🫶" },
+        { src: "photo4.jpg", caption: "Forever Besties ✨" },
+        { src: "photo5.heic", caption: "Always Us 💕" },
+        { src: "photo6.heic", caption: "Unforgettable Moments 📸" },
+        { src: "photo7.jpg", caption: "Best Friends Forever 💖" },
+      ];
+
+      let current = 0;
+
+      const mainImage = document.getElementById("mainImage");
+      const leftImage = document.getElementById("leftImage");
+      const rightImage = document.getElementById("rightImage");
+      const caption = document.getElementById("caption");
+      const counter = document.getElementById("counter");
+      const dots = document.getElementById("dots");
+      const mainCard = document.getElementById("mainCard");
+      const lightbox = document.getElementById("lightbox");
+      const largeImage = document.getElementById("largeImage");
+
+      function renderGallery() {
+        const total = memories.length;
+        const previous = (current - 1 + total) % total;
+        const next = (current + 1) % total;
+
+        mainImage.src = memories[current].src;
+        mainImage.alt = memories[current].caption;
+        caption.textContent = memories[current].caption;
+
+        leftImage.src = memories[previous].src;
+        leftImage.alt = memories[previous].caption;
+
+        rightImage.src = memories[next].src;
+        rightImage.alt = memories[next].caption;
+
+        counter.textContent = `MEMORY ${String(current + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+
+        dots.innerHTML = "";
+
+        memories.forEach((memory, index) => {
+          const dot = document.createElement("button");
+          dot.className = "dot" + (index === current ? " active" : "");
+          dot.setAttribute("aria-label", `Show memory ${index + 1}`);
+          dot.setAttribute(
+            "aria-current",
+            index === current ? "true" : "false",
+          );
+          dot.addEventListener("click", () => {
+            current = index;
+            renderGallery();
+          });
+          dots.appendChild(dot);
+        });
+      }
+
+      function nextMemory() {
+        current = (current + 1) % memories.length;
+        renderGallery();
+      }
+
+      function previousMemory() {
+        current = (current - 1 + memories.length) % memories.length;
+        renderGallery();
+      }
+
+      document
+        .getElementById("nextButton")
+        .addEventListener("click", nextMemory);
+
+      document
+        .getElementById("previousButton")
+        .addEventListener("click", previousMemory);
+
+      function openLightbox() {
+        largeImage.src = memories[current].src;
+        largeImage.alt = memories[current].caption;
+        lightbox.classList.add("open");
+        document.getElementById("closeLightbox").focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        mainCard.focus();
+      }
+
+      mainCard.addEventListener("click", openLightbox);
+
+      mainCard.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox();
+        }
+      });
+
+      document
+        .getElementById("closeLightbox")
+        .addEventListener("click", closeLightbox);
+
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && lightbox.classList.contains("open")) {
+          closeLightbox();
+        }
+      });
+
+      // Support touch-screen swiping.
+      let touchStartX = 0;
+
+      document.querySelector(".gallery").addEventListener(
+        "touchstart",
+        (event) => {
+          touchStartX = event.changedTouches[0].screenX;
+        },
+        { passive: true },
+      );
+
+      document.querySelector(".gallery").addEventListener(
+        "touchend",
+        (event) => {
+          const difference = event.changedTouches[0].screenX - touchStartX;
+
+          if (Math.abs(difference) > 50) {
+            difference < 0 ? nextMemory() : previousMemory();
+          }
+        },
+        { passive: true },
+      );
+
+      renderGallery();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#83152f" />
+    <title>A Little Letter for You 💌</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --wine: #83152f;
+        --wine-dark: #4b091b;
+        --cream: #fff6e8;
+        --pink: #f4c2bc;
+        --gold: #ffe1ae;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        font-family: "Poppins", sans-serif;
+        color: var(--cream);
+        background:
+          radial-gradient(ellipse at 50% 0%, #a62949 0%, transparent 60%),
+          linear-gradient(145deg, var(--wine), var(--wine-dark));
+        overflow-x: hidden;
+      }
+
+      .page {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        width: 100%;
+        padding: 38px 18px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        isolation: isolate;
+      }
+
+      .glow {
+        position: fixed;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        filter: blur(70px);
+        background: rgba(255, 180, 190, 0.14);
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      .glow.one {
+        top: -90px;
+        left: -90px;
+      }
+
+      .glow.two {
+        bottom: -90px;
+        right: -90px;
+      }
+
+      /* Heading */
+
+      .heading {
+        width: 100%;
+        max-width: 550px;
+        text-align: center;
+        margin-bottom: 35px;
+      }
+
+      .eyebrow {
+        font-size: 0.72rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #ffd9d9;
+        margin-bottom: 12px;
+      }
+
+      .heading h1 {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(2.5rem, 8vw, 4.2rem);
+        line-height: 1.12;
+        color: var(--gold);
+        font-weight: 700;
+        text-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      .heading p {
+        margin-top: 12px;
+        font-size: 0.9rem;
+        line-height: 1.7;
+        color: #ffe8e9;
+      }
+
+      /* Envelope */
+
+      .envelope-scene {
+        width: min(320px, 84vw);
+        height: 205px;
+        position: relative;
+        flex-shrink: 0;
+        cursor: pointer;
+        perspective: 1000px;
+        -webkit-tap-highlight-color: transparent;
+        outline: none;
+      }
+
+      .envelope {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 165px;
+        border-radius: 5px;
+        background: #e9aaa0;
+        box-shadow: 0 18px 35px rgba(30, 0, 10, 0.28);
+      }
+
+      .letter-peek {
+        position: absolute;
+        z-index: 1;
+        width: 86%;
+        height: 130px;
+        left: 7%;
+        bottom: 5px;
+        background: var(--cream);
+        border-radius: 4px 4px 0 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--wine);
+        font-family: "Dancing Script", cursive;
+        font-size: 1.65rem;
+        transition: transform 0.8s ease;
+      }
+
+      .front-left,
+      .front-right,
+      .front-bottom {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .front-left {
+        z-index: 3;
+        background: #f6c7b9;
+        clip-path: polygon(0 0, 52% 55%, 0 100%);
+      }
+
+      .front-right {
+        z-index: 3;
+        background: #e7a69c;
+        clip-path: polygon(100% 0, 48% 55%, 100% 100%);
+      }
+
+      .front-bottom {
+        z-index: 4;
+        background: #f0b6a9;
+        clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      }
+
+      .flap {
+        position: absolute;
+        z-index: 5;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 92px;
+        background: #ffddcd;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top center;
+        transition: transform 0.75s ease;
+      }
+
+      .seal {
+        position: absolute;
+        z-index: 6;
+        top: 69px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        background: #a4163a;
+        display: grid;
+        place-items: center;
+        color: white;
+        font-size: 1.4rem;
+        box-shadow: 0 4px 12px #650b2744;
+        transition: opacity 0.3s ease;
+      }
+
+      .instruction {
+        margin-top: 26px;
+        text-align: center;
+        color: #ffe1e5;
+        font-size: 0.85rem;
+        line-height: 1.6;
+      }
+
+      .tap-heart {
+        display: inline-block;
+        margin-left: 5px;
+        animation: heartbeat 1.3s infinite;
+      }
+
+      /* Opening animation */
+
+      .envelope-scene.open .flap {
+        transform: rotateX(180deg);
+        z-index: 1;
+      }
+
+      .envelope-scene.open .seal {
+        opacity: 0;
+      }
+
+      .envelope-scene.open .letter-peek {
+        transform: translateY(-38px);
+      }
+
+      /* The letter is placed BELOW the envelope.
+       This avoids the overlapping and clipping on mobile. */
+
+      .letter-card {
+        display: none;
+        width: min(100%, 520px);
+        margin-top: 30px;
+        padding: clamp(24px, 6vw, 42px);
+        background:
+          radial-gradient(ellipse at top left, #fffdf6, transparent 70%),
+          var(--cream);
+        color: #713249;
+        border-radius: 5px;
+        border: 1px solid #f2d8c7;
+        box-shadow: 0 18px 45px rgba(25, 0, 10, 0.22);
+        position: relative;
+        animation: letterAppear 0.9s ease both;
+      }
+
+      .letter-card::before {
+        content: "♥";
+        position: absolute;
+        top: 13px;
+        right: 17px;
+        font-size: 1rem;
+        color: #d89aa0;
+        opacity: 0.8;
+      }
+
+      .letter-card::after {
+        content: "♡";
+        position: absolute;
+        bottom: 12px;
+        left: 17px;
+        font-size: 1.2rem;
+        color: #d89aa0;
+      }
+
+      .page.opened .letter-card {
+        display: block;
+      }
+
+      .letter-card h2 {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(2.1rem, 7vw, 3rem);
+        line-height: 1.25;
+        text-align: center;
+        color: #a4163a;
+        margin-bottom: 26px;
+      }
+
+      .letter-card .message {
+        font-size: clamp(0.91rem, 3.6vw, 1rem);
+        line-height: 1.95;
+        font-weight: 400;
+        overflow-wrap: break-word;
+      }
+
+      .letter-card .message p {
+        margin-bottom: 20px;
+      }
+
+      .letter-card .message p:last-child {
+        margin-bottom: 0;
+      }
+
+      .letter-card .signature {
+        font-family: "Dancing Script", cursive;
+        font-size: clamp(1.45rem, 5vw, 1.8rem);
+        line-height: 1.6;
+        color: #a4163a;
+        text-align: center;
+      }
+
+      .letter-footer {
+        margin-top: 27px;
+        text-align: center;
+        letter-spacing: 8px;
+        color: #cf8996;
+        font-size: 1.1rem;
+      }
+
+      .back-button {
+        display: none;
+        margin-top: 25px;
+        margin-bottom: 10px;
+        padding: 12px 23px;
+        background: #ffe7d7;
+        color: #83152f;
+        border: 1px solid #ffcfca;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: transform 0.2s ease;
+      }
+
+      .back-button:hover {
+        transform: translateY(-2px);
+      }
+
+      .page.opened .back-button {
+        display: inline-block;
+      }
+
+      .bottom-note {
+        margin-top: auto;
+        padding-top: 42px;
+        color: #f6cbd5;
+        font-size: 0.76rem;
+        text-align: center;
+      }
+
+      /* Floating background hearts */
+
+      .floating-heart {
+        position: fixed;
+        z-index: -1;
+        bottom: -35px;
+        color: rgba(255, 215, 225, 0.5);
+        pointer-events: none;
+        animation: floatUp linear infinite;
+      }
+
+      @keyframes floatUp {
+        from {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.7;
+        }
+        to {
+          transform: translateY(-115vh) rotate(25deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.2);
+        }
+      }
+
+      @keyframes letterAppear {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Small phones */
+
+      @media (max-width: 380px) {
+        .page {
+          padding: 30px 15px 24px;
+        }
+
+        .heading {
+          margin-bottom: 29px;
+        }
+
+        .heading h1 {
+          font-size: 2.65rem;
+        }
+
+        .heading p {
+          font-size: 0.82rem;
+        }
+
+        .envelope-scene {
+          width: 82vw;
+          height: 190px;
+        }
+
+        .envelope {
+          height: 155px;
+        }
+
+        .flap {
+          height: 85px;
+        }
+
+        .seal {
+          top: 61px;
+          width: 39px;
+          height: 39px;
+        }
+
+        .letter-card {
+          margin-top: 25px;
+          padding: 28px 22px;
+        }
+
+        .letter-card .message {
+          font-size: 0.9rem;
+          line-height: 1.9;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page" id="page">
+      <div class="glow one"></div>
+      <div class="glow two"></div>
+
+      <header class="heading">
+        <div class="eyebrow">A little something from my heart</div>
+        <h1>One Last Little Surprise 💌</h1>
+        <p>Something special, just for you.</p>
+      </header>
+
+      <div
+        class="envelope-scene"
+        id="envelope"
+        role="button"
+        tabindex="0"
+        aria-label="Open your birthday letter"
+        aria-expanded="false"
+      >
+        <div class="envelope">
+          <div class="letter-peek">For my you ♡</div>
+          <div class="front-left"></div>
+          <div class="front-right"></div>
+          <div class="front-bottom"></div>
+          <div class="flap"></div>
+          <div class="seal">♥</div>
+        </div>
+      </div>
+
+      <p class="instruction" id="instruction">
+        Tap the envelope to open your letter
+        <span class="tap-heart">♡</span>
+      </p>
+
+      <article class="letter-card" id="letter">
+        <h2>Happy Birthday! 💕</h2>
+
+        <div class="message">
+          <p>Happy Birthday to my Rasmalai! (koel) 🥳</p>
+
+          <p>
+            Thank you for every laugh, every secret and every silly moment. You
+            make life brighter just by being in it. May this year bring you
+            endless smiles, big dreams coming true, and all the happiness you
+            give to everyone around you.
+          </p>
+
+          <p class="signature">Love you always 💕</p>
+        </div>
+
+        <div class="letter-footer">♡ ♡ ♡</div>
+      </article>
+
+      <a class="back-button" href="page3.html">← Back to Gallery</a>
+
+      <footer class="bottom-note">Made with love, just for you ♡</footer>
+    </main>
+
+    <script>
+      const envelope = document.getElementById("envelope");
+      const page = document.getElementById("page");
+      const instruction = document.getElementById("instruction");
+      const letter = document.getElementById("letter");
+
+      function openLetter() {
+        if (page.classList.contains("opened")) return;
+
+        envelope.classList.add("open");
+        page.classList.add("opened");
+        envelope.setAttribute("aria-expanded", "true");
+
+        instruction.textContent = "A little message, just for you 💗";
+
+        // Scroll naturally to the revealed letter on mobile.
+        setTimeout(() => {
+          letter.scrollIntoView({
+            behavior: "smooth",
+            block: "start",
+          });
+        }, 450);
+      }
+
+      envelope.addEventListener("click", openLetter);
+
+      envelope.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLetter();
+        }
+      });
+
+      // Floating hearts in the background.
+      const symbols = ["♡", "♥", "💕"];
+
+      for (let i = 0; i < 13; i++) {
+        const heart = document.createElement("span");
+        heart.className = "floating-heart";
+        heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 10 + Math.random() * 9 + "s";
+        heart.style.animationDelay = Math.random() * 10 + "s";
+        heart.style.fontSize = 14 + Math.random() * 12 + "px";
+
+        document.body.appendChild(heart);
+      }
+    </script>
+  </body>
+</html>
